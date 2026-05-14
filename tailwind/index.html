@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  AutoExpo 2026 - Landing Page (Tailwind CSS)
+  ------------------------------------------------------------
+  Mesma estrutura/conteúdo da versão Bootstrap, mas usando
+  Tailwind. Tailwind é "utility-first": ao invés de classes
+  de componente (.card, .navbar), ele oferece pequenas classes
+  utilitárias que aplicam UMA propriedade CSS cada (p-4 = padding,
+  bg-red-500 = cor de fundo, etc.).
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoExpo 2026 - A maior exposição de carros clássicos e esportivos do Brasil">
+  <title>AutoExpo 2026 | Exposição de Carros (Tailwind)</title>
+
+  <!-- Tailwind CSS via CDN (modo de desenvolvimento).
+       Em produção, o ideal seria buildar com PostCSS para gerar um CSS final menor. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap Icons: apenas a biblioteca de ícones (NÃO o framework Bootstrap) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- ========== Configuração do Tailwind ==========
+       Aqui ESTENDEMOS o tema padrão para adicionar cores próprias
+       da marca (brand, night). Depois podemos usar bg-brand, text-night, etc. -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#c1121f',  /* bg-brand usa este valor */
+              dark: '#780000'       /* bg-brand-dark usa este */
+            },
+            night: '#0d1b2a'
+          },
+          fontFamily: {
+            sans: ['Segoe UI', 'Tahoma', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- CSS personalizado: estilos que não cabem em utilitários (hero com imagem, etc.) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<!-- font-sans: usa a fonte definida no config. text-gray-800: cor de texto padrão. -->
+<body class="font-sans text-gray-800 bg-white">
+
+  <!-- =====================================================
+       HEADER + NAVBAR (Componente 1)
+       =====================================================
+       Tailwind NÃO tem um componente "navbar" pronto.
+       Construímos do zero usando:
+       - fixed top-0 inset-x-0: fixa no topo, esticando lados
+       - z-40: empilha acima de outros elementos
+       - bg-night: nossa cor customizada -->
+  <header>
+    <nav class="fixed top-0 inset-x-0 z-40 bg-night shadow-md" aria-label="Navegação principal">
+      <div class="max-w-6xl mx-auto px-4">
+        <!-- flex justify-between: logo à esquerda, menu à direita. h-16 = altura 4rem. -->
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <a href="#inicio" class="flex items-center gap-2 text-white font-bold tracking-wider">
+            <i class="bi bi-car-front-fill text-brand text-2xl"></i>
+            AutoExpo<span class="text-brand">2026</span>
+          </a>
+
+          <!-- Menu desktop:
+               hidden: escondido por padrão (mobile-first)
+               lg:flex: a partir de lg (>=1024px), vira flex (visível). -->
+          <ul class="hidden lg:flex items-center gap-6 text-gray-200">
+            <li><a href="#inicio" class="hover:text-brand transition">Início</a></li>
+            <li><a href="#destaques" class="hover:text-brand transition">Destaques</a></li>
+            <li><a href="#carros" class="hover:text-brand transition">Carros</a></li>
+            <li><a href="#programacao" class="hover:text-brand transition">Programação</a></li>
+            <li><a href="#contato" class="hover:text-brand transition">Contato</a></li>
+            <li>
+              <!-- data-modal-open: atributo CUSTOMIZADO que nosso JS usa para abrir modais -->
+              <button data-modal-open="modalIngresso"
+                      class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded font-semibold transition">
+                <i class="bi bi-ticket-perforated"></i> Ingressos
+              </button>
+            </li>
+          </ul>
+
+          <!-- Botão hamburger:
+               lg:hidden = visível apenas em telas <lg (mobile/tablet) -->
+          <button id="btnMenu" class="lg:hidden text-white text-2xl" aria-label="Abrir menu" aria-expanded="false">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+
+        <!-- Menu mobile colapsável: começa hidden, nosso JS adiciona/remove a classe -->
+        <div id="menuMobile" class="lg:hidden hidden pb-4">
+          <ul class="flex flex-col gap-2 text-gray-200">
+            <li><a href="#inicio" class="block px-2 py-2 rounded hover:bg-white/10">Início</a></li>
+            <li><a href="#destaques" class="block px-2 py-2 rounded hover:bg-white/10">Destaques</a></li>
+            <li><a href="#carros" class="block px-2 py-2 rounded hover:bg-white/10">Carros</a></li>
+            <li><a href="#programacao" class="block px-2 py-2 rounded hover:bg-white/10">Programação</a></li>
+            <li><a href="#contato" class="block px-2 py-2 rounded hover:bg-white/10">Contato</a></li>
+            <li>
+              <button data-modal-open="modalIngresso"
+                      class="w-full bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded font-semibold transition">
+                <i class="bi bi-ticket-perforated"></i> Ingressos
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- pt-16 = padding-top de 4rem para compensar a navbar fixa -->
+  <main class="pt-16">
+
+    <!-- HERO: a classe .hero está definida em css/style.css (gradiente sobre imagem).
+         Resto é Tailwind: py-24 (padding vertical), text-center, etc. -->
+    <section id="inicio" class="hero text-white text-center py-24 px-4">
+      <div class="max-w-4xl mx-auto">
+        <!-- text-5xl md:text-6xl: tamanho de fonte responsivo
+             (5xl no mobile, 6xl a partir de md) -->
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">AutoExpo 2026</h1>
+        <p class="text-lg md:text-xl mb-4">A maior exposição de carros clássicos, esportivos e elétricos do Brasil.</p>
+        <p class="mb-6">
+          <i class="bi bi-geo-alt-fill"></i> São Paulo Expo &nbsp;|&nbsp;
+          <i class="bi bi-calendar-event"></i> 12 a 16 de Agosto de 2026
+        </p>
+        <a href="#carros"
+           class="inline-block bg-brand hover:bg-brand-dark text-white px-6 py-3 rounded-lg font-semibold transition mr-2">
+          Ver Carros
+        </a>
+        <button data-modal-open="modalIngresso"
+                class="inline-block border-2 border-white hover:bg-white hover:text-night text-white px-6 py-3 rounded-lg font-semibold transition">
+          Garantir Ingresso
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CARROSSEL (Componente 2)
+         =====================================================
+         Como o Tailwind não tem carrossel pronto, construímos do zero:
+         - Container relative para os slides absolutamente posicionados
+         - Cada slide tem opacity 0 (escondido) ou 100 (visível)
+         - O JS troca essas classes ciclicamente -->
+    <section id="destaques" class="py-16 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-2">Destaques da Exposição</h2>
+        <p class="text-center text-gray-500 mb-8">Modelos icônicos que estarão presentes no evento</p>
+
+        <div id="carousel" class="relative rounded-lg overflow-hidden shadow-lg">
+          <!-- Container dos slides com altura responsiva.
+               Os slides usam absolute inset-0 para se sobrepor no mesmo lugar. -->
+          <div class="relative h-[300px] md:h-[480px]">
+            <!-- Primeiro slide ativo: opacity-100 -->
+            <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80"
+                   alt="Ferrari clássica vermelha" class="w-full h-full object-cover">
+              <!-- Legenda: drop-shadow-lg melhora legibilidade sobre a foto -->
+              <div class="absolute bottom-8 inset-x-0 text-center text-white hidden md:block">
+                <h3 class="text-2xl font-bold drop-shadow-lg">Linha Clássica Italiana</h3>
+                <p class="drop-shadow-lg">Ferrari, Lamborghini e Maserati em sua melhor forma.</p>
+              </div>
+            </div>
+            <!-- Demais slides começam com opacity-0 -->
+            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+              <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1600&q=80"
+                   alt="Carro esportivo amarelo" class="w-full h-full object-cover">
+              <div class="absolute bottom-8 inset-x-0 text-center text-white hidden md:block">
+                <h3 class="text-2xl font-bold drop-shadow-lg">Esportivos de Alta Performance</h3>
+                <p class="drop-shadow-lg">Mais de 300 km/h em pista demonstrativa.</p>
+              </div>
+            </div>
+            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+              <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=80"
+                   alt="Carro elétrico moderno" class="w-full h-full object-cover">
+              <div class="absolute bottom-8 inset-x-0 text-center text-white hidden md:block">
+                <h3 class="text-2xl font-bold drop-shadow-lg">O Futuro Elétrico</h3>
+                <p class="drop-shadow-lg">Os elétricos mais avançados do mercado mundial.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões prev/next absolutamente posicionados nas laterais -->
+          <button id="carouselPrev" aria-label="Slide anterior"
+                  class="absolute top-1/2 left-3 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button id="carouselNext" aria-label="Próximo slide"
+                  class="absolute top-1/2 right-3 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+
+          <!-- Indicadores (dots): data-slide informa ao JS qual slide mostrar ao clicar -->
+          <div class="absolute bottom-3 inset-x-0 flex justify-center gap-2">
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white" data-slide="0" aria-label="Slide 1"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50" data-slide="1" aria-label="Slide 2"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CARDS (Componente 3)
+         =====================================================
+         Grid responsivo com CSS Grid nativo:
+         - grid + gap-6: cria grid com espaçamento
+         - md:grid-cols-2: 2 colunas em telas >=md
+         - lg:grid-cols-3: 3 colunas em telas >=lg
+         - Mobile (sem prefixo): 1 coluna automaticamente -->
+    <section id="carros" class="py-16 px-4 bg-gray-100">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-2">Carros em Destaque</h2>
+        <p class="text-center text-gray-500 mb-8">Conheça alguns dos modelos que estarão expostos</p>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1: hover:-translate-y-1.5 = sobe 6px ao passar o mouse -->
+          <article class="bg-white rounded-lg shadow-sm hover:-translate-y-1.5 hover:shadow-lg transition overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80"
+                 alt="Mustang clássico" class="w-full h-56 object-cover">
+            <div class="p-5">
+              <span class="inline-block bg-brand text-white text-xs font-semibold px-2 py-1 rounded mb-2">Clássico</span>
+              <h3 class="text-lg font-bold mb-2">Ford Mustang 1969</h3>
+              <p class="text-gray-600 mb-4">Ícone americano restaurado com motor V8 original e pintura azul metálica.</p>
+              <a href="#" class="inline-block border border-gray-800 hover:bg-gray-800 hover:text-white text-sm px-3 py-1.5 rounded transition">Ver detalhes</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-white rounded-lg shadow-sm hover:-translate-y-1.5 hover:shadow-lg transition overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+                 alt="Ferrari moderna" class="w-full h-56 object-cover">
+            <div class="p-5">
+              <span class="inline-block bg-brand text-white text-xs font-semibold px-2 py-1 rounded mb-2">Esportivo</span>
+              <h3 class="text-lg font-bold mb-2">Ferrari 488 GTB</h3>
+              <p class="text-gray-600 mb-4">670 cv, motor V8 biturbo e 0 a 100 km/h em apenas 3 segundos.</p>
+              <a href="#" class="inline-block border border-gray-800 hover:bg-gray-800 hover:text-white text-sm px-3 py-1.5 rounded transition">Ver detalhes</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-white rounded-lg shadow-sm hover:-translate-y-1.5 hover:shadow-lg transition overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80"
+                 alt="Carro elétrico" class="w-full h-56 object-cover">
+            <div class="p-5">
+              <span class="inline-block bg-brand text-white text-xs font-semibold px-2 py-1 rounded mb-2">Elétrico</span>
+              <h3 class="text-lg font-bold mb-2">Tesla Model S Plaid</h3>
+              <p class="text-gray-600 mb-4">Tração integral, 1020 cv e autonomia de mais de 600 km por carga.</p>
+              <a href="#" class="inline-block border border-gray-800 hover:bg-gray-800 hover:text-white text-sm px-3 py-1.5 rounded transition">Ver detalhes</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TABELA (Componente 4)
+         =====================================================
+         - overflow-x-auto: scroll horizontal automático no mobile
+         - odd:bg-gray-50: pseudo-classe para LINHAS ÍMPARES (efeito striped)
+         - hover:bg-gray-100: destaca a linha ao passar o mouse -->
+    <section id="programacao" class="py-16 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-2">Programação do Evento</h2>
+        <p class="text-center text-gray-500 mb-8">Confira as atrações de cada dia</p>
+
+        <div class="overflow-x-auto shadow-sm rounded-lg">
+          <table class="min-w-full bg-white">
+            <thead class="bg-night text-white">
+              <tr>
+                <th class="text-left px-4 py-3">Data</th>
+                <th class="text-left px-4 py-3">Horário</th>
+                <th class="text-left px-4 py-3">Atração</th>
+                <th class="text-left px-4 py-3">Local</th>
+                <th class="text-left px-4 py-3">Categoria</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700">
+              <tr class="odd:bg-gray-50 hover:bg-gray-100">
+                <td class="px-4 py-3">12/08</td><td class="px-4 py-3">10:00</td><td class="px-4 py-3">Abertura oficial e desfile inaugural</td><td class="px-4 py-3">Pavilhão A</td>
+                <td class="px-4 py-3"><span class="bg-gray-500 text-white text-xs px-2 py-1 rounded">Geral</span></td>
+              </tr>
+              <tr class="odd:bg-gray-50 hover:bg-gray-100">
+                <td class="px-4 py-3">13/08</td><td class="px-4 py-3">14:00</td><td class="px-4 py-3">Exposição Clássicos Americanos</td><td class="px-4 py-3">Pavilhão B</td>
+                <td class="px-4 py-3"><span class="bg-yellow-400 text-gray-900 text-xs px-2 py-1 rounded">Clássicos</span></td>
+              </tr>
+              <tr class="odd:bg-gray-50 hover:bg-gray-100">
+                <td class="px-4 py-3">14/08</td><td class="px-4 py-3">16:00</td><td class="px-4 py-3">Test Drive de Esportivos</td><td class="px-4 py-3">Pista Externa</td>
+                <td class="px-4 py-3"><span class="bg-red-600 text-white text-xs px-2 py-1 rounded">Esportivos</span></td>
+              </tr>
+              <tr class="odd:bg-gray-50 hover:bg-gray-100">
+                <td class="px-4 py-3">15/08</td><td class="px-4 py-3">11:00</td><td class="px-4 py-3">Painel: O Futuro dos Carros Elétricos</td><td class="px-4 py-3">Auditório</td>
+                <td class="px-4 py-3"><span class="bg-green-600 text-white text-xs px-2 py-1 rounded">Elétricos</span></td>
+              </tr>
+              <tr class="odd:bg-gray-50 hover:bg-gray-100">
+                <td class="px-4 py-3">15/08</td><td class="px-4 py-3">19:00</td><td class="px-4 py-3">Leilão de Carros Raros</td><td class="px-4 py-3">Pavilhão C</td>
+                <td class="px-4 py-3"><span class="bg-cyan-400 text-gray-900 text-xs px-2 py-1 rounded">Leilão</span></td>
+              </tr>
+              <tr class="odd:bg-gray-50 hover:bg-gray-100">
+                <td class="px-4 py-3">16/08</td><td class="px-4 py-3">17:00</td><td class="px-4 py-3">Premiação e Encerramento</td><td class="px-4 py-3">Pavilhão A</td>
+                <td class="px-4 py-3"><span class="bg-gray-500 text-white text-xs px-2 py-1 rounded">Geral</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FORMULÁRIO (Componente 5)
+         =====================================================
+         - novalidate: desativa o popup nativo do navegador (vamos usar reportValidity no JS)
+         - focus:ring-2 focus:ring-brand: borda colorida ao focar no campo
+         - md:col-span-2: em telas >=md, o campo ocupa 2 colunas (largura total) -->
+    <section id="contato" class="py-16 px-4 bg-gray-100">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-2">Receba Novidades</h2>
+        <p class="text-center text-gray-500 mb-8">Cadastre-se para receber informações sobre o evento e ofertas exclusivas</p>
+
+        <form id="formContato" class="bg-white p-6 rounded-lg shadow-sm grid gap-4 md:grid-cols-2" novalidate>
+          <div>
+            <label for="nome" class="block text-sm font-semibold mb-1">Nome completo</label>
+            <input type="text" id="nome" required
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold mb-1">E-mail</label>
+            <input type="email" id="email" required
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+          </div>
+          <div>
+            <label for="telefone" class="block text-sm font-semibold mb-1">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(11) 99999-0000" required
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+          </div>
+          <div>
+            <label for="interesse" class="block text-sm font-semibold mb-1">Categoria de interesse</label>
+            <select id="interesse" required
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+              <option value="">Selecione...</option>
+              <option>Clássicos</option>
+              <option>Esportivos</option>
+              <option>Elétricos</option>
+              <option>Tuning</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label for="mensagem" class="block text-sm font-semibold mb-1">Mensagem (opcional)</label>
+            <textarea id="mensagem" rows="4" placeholder="Deixe uma dúvida ou sugestão"
+                      class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand"></textarea>
+          </div>
+          <div class="md:col-span-2 flex items-center gap-2">
+            <!-- accent-brand: muda a cor do checkbox para a cor da marca -->
+            <input type="checkbox" id="aceiteTermos" required class="w-4 h-4 accent-brand">
+            <label for="aceiteTermos" class="text-sm">Aceito receber comunicações por e-mail</label>
+          </div>
+          <div class="md:col-span-2 text-center">
+            <button type="submit"
+                    class="bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-3 rounded-lg transition">
+              <i class="bi bi-send"></i> Enviar Cadastro
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       MODAL (Componente 6)
+       =====================================================
+       - hidden: começa escondido. O JS troca para "flex" ao abrir.
+       - fixed inset-0: ocupa toda a tela
+       - z-50: empilha acima de tudo
+       - bg-black/60: overlay preto com 60% de opacidade -->
+  <div id="modalIngresso"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4"
+       role="dialog" aria-modal="true" aria-labelledby="modalIngressoLabel">
+    <!-- Caixa do modal (centralizada pelo flex do container pai) -->
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-lg overflow-hidden">
+      <div class="flex justify-between items-center bg-night text-white px-5 py-3">
+        <h3 id="modalIngressoLabel" class="font-bold">
+          <i class="bi bi-ticket-perforated-fill text-brand"></i> Garanta seu Ingresso
+        </h3>
+        <!-- data-modal-close: atributo que nosso JS reconhece para fechar o modal -->
+        <button data-modal-close="modalIngresso" aria-label="Fechar" class="text-2xl leading-none hover:text-brand">&times;</button>
+      </div>
+      <div class="p-5">
+        <p class="mb-4">Escolha o tipo de ingresso ideal para você:</p>
+        <!-- divide-y: adiciona linha divisória entre filhos -->
+        <ul class="border rounded divide-y mb-4">
+          <li class="flex justify-between items-center px-4 py-3">
+            <span><strong>Inteira</strong> — acesso geral</span>
+            <span class="bg-brand text-white text-sm font-semibold rounded-full px-3 py-1">R$ 80</span>
+          </li>
+          <li class="flex justify-between items-center px-4 py-3">
+            <span><strong>Meia</strong> — estudantes e idosos</span>
+            <span class="bg-brand text-white text-sm font-semibold rounded-full px-3 py-1">R$ 40</span>
+          </li>
+          <li class="flex justify-between items-center px-4 py-3">
+            <span><strong>VIP</strong> — área exclusiva + test drive</span>
+            <span class="bg-brand text-white text-sm font-semibold rounded-full px-3 py-1">R$ 250</span>
+          </li>
+        </ul>
+        <p class="text-xs text-gray-500">
+          <i class="bi bi-info-circle"></i> Crianças até 6 anos não pagam.
+        </p>
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3 bg-gray-50 border-t">
+        <button data-modal-close="modalIngresso"
+                class="border border-gray-400 hover:bg-gray-200 px-4 py-2 rounded transition">Fechar</button>
+        <button class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded transition">
+          <i class="bi bi-credit-card"></i> Comprar agora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-night text-gray-300 py-8 px-4">
+    <div class="max-w-6xl mx-auto grid gap-6 md:grid-cols-3">
+      <div>
+        <h4 class="text-white font-semibold mb-2">AutoExpo 2026</h4>
+        <p class="text-sm">A maior exposição de carros do Brasil. Tradição, performance e o futuro da mobilidade em um só lugar.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-2">Contato</h4>
+        <p class="text-sm mb-1"><i class="bi bi-geo-alt"></i> Av. das Nações, 800 — São Paulo/SP</p>
+        <p class="text-sm mb-1"><i class="bi bi-telephone"></i> (11) 4002-8922</p>
+        <p class="text-sm"><i class="bi bi-envelope"></i> contato@autoexpo2026.com.br</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-2">Siga-nos</h4>
+        <div class="flex gap-4 text-2xl">
+          <a href="#" aria-label="Instagram" class="hover:text-white"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Facebook" class="hover:text-white"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="YouTube" class="hover:text-white"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="TikTok" class="hover:text-white"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="border-gray-700 my-6 max-w-6xl mx-auto">
+    <p class="text-center text-sm">&copy; 2026 AutoExpo. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- JS personalizado: hamburger, carrossel, modal e validação do form -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+/* ============================================================
+   AutoExpo 2026 - Estilos personalizados (Bootstrap 5)
+   ------------------------------------------------------------
+   Este arquivo contém APENAS os estilos que o Bootstrap não
+   fornece nativamente (cores customizadas da marca, fundo do
+   hero, hover dos cards, etc.). Tudo o que é responsividade,
+   layout e componentes vem do Bootstrap.
+   ============================================================ */
+
+/* :root = pseudo-classe do CSS que representa o elemento <html>.
+   Aqui definimos VARIÁVEIS CSS reutilizáveis em todo o arquivo.
+   Vantagem: se quisermos trocar a cor da marca, mudamos em UM lugar só. */
+:root {
+  --brand: #c1121f;       /* Vermelho principal */
+  --brand-dark: #780000;  /* Vermelho escuro para hover */
+  --dark: #0d1b2a;        /* Azul-escuro do footer */
+}
+
+/* Fonte padrão do site. Segoe UI é nativa do Windows; fallbacks garantem
+   que outros sistemas usem uma sans-serif próxima. */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ----- Marca / cores customizadas -----
+   Como o Bootstrap não tem nossa cor vermelha de marca,
+   criamos classes utilitárias próprias (text-brand, bg-brand, btn-brand)
+   que imitam o padrão de nomenclatura do framework. */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* !important é necessário porque o Bootstrap já tem .bg-* com alta especificidade.
+   Sem o !important, nossa cor seria sobrescrita pelas classes nativas. */
+.bg-brand {
+  background-color: var(--brand) !important;
+}
+
+.text-brand {
+  color: var(--brand) !important;
+}
+
+/* Botão customizado seguindo o mesmo padrão de .btn-primary, .btn-success, etc. */
+.btn-brand {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.btn-brand:hover {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+/* ----- Hero -----
+   Background com 2 camadas:
+   1) linear-gradient escuro semitransparente (escurece a imagem para o texto ficar legível)
+   2) imagem de fundo cobrindo toda a área (center/cover) */
+.hero {
+  background:
+    linear-gradient(rgba(13, 27, 42, .75), rgba(13, 27, 42, .75)),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80')
+      center/cover no-repeat;
+  color: #fff;
+  padding: 6rem 0;
+}
+
+/* ----- Carrossel -----
+   Por padrão a imagem segue a proporção original. Aqui forçamos altura fixa
+   e object-fit: cover para que todas as imagens fiquem do mesmo tamanho. */
+.carousel-item img {
+  height: 480px;
+  object-fit: cover; /* Preenche o espaço sem distorcer (corta o excesso) */
+}
+
+/* ----- Cards -----
+   Mesma lógica: garante altura uniforme das imagens nos cards. */
+.card-carro img {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Efeito de "levantar" o card ao passar o mouse */
+.card-carro {
+  transition: transform .2s ease; /* Animação suave de 0.2s */
+}
+
+.card-carro:hover {
+  transform: translateY(-6px); /* Sobe 6px no eixo Y */
+}
+
+/* ----- Footer ----- */
+footer {
+  background-color: var(--dark);
+  color: #cfd8dc;
+}
+
+footer a {
+  color: #cfd8dc;
+  text-decoration: none; /* Remove sublinhado padrão dos links */
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* ----- Ajuste para a navbar fixa -----
+   Quando clicamos em um link âncora (#carros), o navegador rola até a seção.
+   Mas como a navbar é fixa, ela cobre o início da seção.
+   scroll-margin-top compensa esse espaço. */
+section {
+  scroll-margin-top: 80px;
+}

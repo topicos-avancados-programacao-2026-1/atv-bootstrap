@@ -1,0 +1,38 @@
+/* ============================================================
+   AutoExpo 2026 - Estilos personalizados (Tailwind CSS)
+   ------------------------------------------------------------
+   Filosofia "utility-first" do Tailwind: 99% da estilização
+   fica nas classes do HTML (bg-red-500, p-4, flex...).
+   Aqui ficam APENAS estilos que não cabem bem como utilitário
+   ou que seriam muito verbosos.
+   ============================================================ */
+
+/* ----- Hero -----
+   Background composto: gradiente escuro semitransparente SOBRE a imagem.
+   Não dá pra fazer isso só com classes utilitárias do Tailwind sem
+   um plugin extra, então criamos uma classe customizada. */
+.hero {
+  background:
+    linear-gradient(rgba(13, 27, 42, .75), rgba(13, 27, 42, .75)),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80')
+      center/cover no-repeat;
+}
+
+/* ----- Ajuste para a navbar fixa -----
+   Compensa a altura da navbar quando o usuário clica em uma âncora
+   (ex: #carros). Sem isso, o início da seção fica escondido atrás da navbar. */
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ----- Slide ativo do carrossel -----
+   Os slides ficam absolutamente posicionados, então sem pointer-events:none
+   o slide "escondido" (opacity-0) ainda capturaria cliques.
+   Aqui garantimos que SÓ o slide ativo recebe interação. */
+.carousel-slide {
+  pointer-events: none;
+}
+.carousel-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
